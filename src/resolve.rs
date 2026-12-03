@@ -107,3 +107,20 @@ fn snippet(body: &str) -> String {
         one_line
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::parse;
+
+    #[test]
+    fn accepts_legacy_layers_and_refuses_a_relabeled_cached_response() {
+        let fixture: serde_json::Value =
+            serde_json::from_str(include_str!("../../run/testdata/vectors.json")).unwrap();
+        let mut response = fixture["resolve"].clone();
+        assert!(parse(&response.to_string()).is_ok());
+        response["layers"][0]["keyGeneration"] = "legacy".into();
+        assert!(parse(&response.to_string()).is_ok());
+        response["layers"][0]["keyGeneration"] = "d5247a43-ba95-436d-972c-3d9f4f209232".into();
+        assert!(parse(&response.to_string()).is_err());
+    }
+}

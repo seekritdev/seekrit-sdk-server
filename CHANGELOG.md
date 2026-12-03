@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.9.0](https://github.com/mileszim/seekrit/compare/sdk-server-v0.8.1...sdk-server-v0.9.0) (2026-12-03)
+
+
+### Features
+
+* **resolve:** support generation-aware live reads and caches ([#692](https://github.com/mileszim/seekrit/issues/692)) ([9d75f3d](https://github.com/mileszim/seekrit/commit/9d75f3d1c13e89734c2fdb78d19b3607061044c6))
+
 ## [0.8.1](https://github.com/mileszim/seekrit/compare/sdk-server-v0.8.0...sdk-server-v0.8.1) (2026-11-17)
 
 

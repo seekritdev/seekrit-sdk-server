@@ -32,11 +32,11 @@ seekrit-core = { path = "vendor/seekrit-core" }
 # Shared OpenTelemetry wiring (OTLP/HTTP traces, metrics, logs). Inert until an
 # OTEL_EXPORTER_OTLP_* endpoint is configured; also owns the tracing subscriber
 # so all the self-hosted services log identically.
-seekrit-telemetry = { path = "../../crates/seekrit-telemetry", default-features = false }
+seekrit-telemetry = { path = "vendor/seekrit-telemetry", default-features = false }
 
 # Opt-in last-known-good cache (--cache-dir): lets a pod that restarts during a
 # seekrit outage come back on the last response it saw instead of crash-looping.
-seekrit-cache = { path = "../../crates/seekrit-cache" }
+seekrit-cache = { path = "vendor/seekrit-cache" }
 
 # Async HTTP server (the API plane) + client (startup + refresh resolve calls).
 tokio = { version = "1", features = [
@@ -67,7 +67,7 @@ zeroize = "1"
 
 [dev-dependencies]
 # Span-capture harness for the zero-knowledge leak test (tests/telemetry.rs).
-seekrit-telemetry = { path = "../../crates/seekrit-telemetry", features = ["testing"] }
+seekrit-telemetry = { path = "vendor/seekrit-telemetry", features = ["testing"] }
 # Tests exercise the API over real HTTP; `json` decodes the responses.
 reqwest = { version = "0.12", default-features = false, features = [
   "rustls-tls",

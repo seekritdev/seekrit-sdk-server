@@ -35,7 +35,7 @@ impl Lkg {
     ) -> Result<Lkg, seekrit_cache::CacheError> {
         Ok(Lkg {
             cache: Cache::with_optional_dir(dir, max_age)?,
-            key: CacheKey::new(api_url, token, None, &[]),
+            key: CacheKey::for_resolve(api_url, token, None, &[]),
         })
     }
 
@@ -109,4 +109,41 @@ pub async fn resolve_live(
         lkg.record(&body);
     }
     Ok(store)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn mixed_layers_survive_an_outage_and_a_live_refusal_clears_them() {
+        let fixture: serde_json::Value =
+            serde_json::from_str(include_str!("../testdata/ml-kem-1024.json")).unwrap();
+        let token = fixture["token"].as_str().unwrap();
+        let body = fixture["resolve"].to_string();
+        let dir =
+            std::env::temp_dir().join(format!("seekrit-sdk-server-pq-{}", std::process::id()));
+        let cache = Lkg::open(
+            Some(dir.to_str().unwrap().to_owned()),
+            Duration::from_secs(60),
+            "https://example.invalid",
+            token,
+        )
+        .unwrap();
+        assert_eq!(
+            secrets::decode(&body, token).unwrap().get("RESULT"),
+            Some("postgres://group/db|from-mlkem-branch")
+        );
+        cache.record(&body);
+        let outage = ResolveFailure::Unavailable("offline".into());
+        assert_eq!(
+            cache.fallback(&outage, token).unwrap().get("RESULT"),
+            Some("postgres://group/db|from-mlkem-branch")
+        );
+        assert!(cache
+            .fallback(&ResolveFailure::Refused("revoked".into()), token)
+            .is_none());
+        assert!(cache.fallback(&outage, token).is_none());
+        let _ = std::fs::remove_dir_all(dir);
+    }
 }

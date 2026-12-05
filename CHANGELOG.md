@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.10.0](https://github.com/mileszim/seekrit/compare/sdk-server-v0.9.0...sdk-server-v0.10.0) (2026-12-05)
+
+
+### Features
+
+* **clients:** resolve ML-KEM-1024 with existing workload credentials ([#710](https://github.com/mileszim/seekrit/issues/710)) ([9f677cb](https://github.com/mileszim/seekrit/commit/9f677cb2bb737c001150ef0192f1a3c98a9e21c5))
+
 ## [0.9.0](https://github.com/mileszim/seekrit/compare/sdk-server-v0.8.1...sdk-server-v0.9.0) (2026-12-03)
 
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.10.2](https://github.com/mileszim/seekrit/compare/sdk-server-v0.10.1...sdk-server-v0.10.2) (2026-12-14)
+
+
+### Dependencies
+
+* **deps:** bump the rust group across 11 directories with 6 updates ([#802](https://github.com/mileszim/seekrit/issues/802)) ([29205f2](https://github.com/mileszim/seekrit/commit/29205f27e5b8d8a095209e69fbf8784c6dfa7707))
+
 ## [0.10.1](https://github.com/mileszim/seekrit/compare/sdk-server-v0.10.0...sdk-server-v0.10.1) (2026-12-08)
 
 

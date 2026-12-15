@@ -29,7 +29,7 @@
 # both pulled through Google's Docker Hub mirror: the same digests, without
 # Docker Hub's pull rate limit, which 429'd every build leg of a release that
 # fans out ~16 of these builds at once.
-FROM mirror.gcr.io/library/rust:1.97-alpine AS build
+FROM mirror.gcr.io/library/rust:1.100-alpine AS build
 
 # musl-dev + a C toolchain: needed to build `ring` (rustls' crypto backend).
 RUN apk add --no-cache musl-dev gcc make
